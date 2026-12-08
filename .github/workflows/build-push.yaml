@@ -27,9 +27,6 @@ jobs:
                 export SHORT_SHA="${GITHUB_SHA::7}"
                 echo "SHORT_SHA=$SHORT_SHA" >> "$GITHUB_ENV"
 
-            # - name: npm install
-            #   run: npm ci
-
             - name: setup docker
               uses: docker/setup-docker-action@v4
 
@@ -44,7 +41,7 @@ jobs:
           
             - name: Update image tag
               run: |
-                yq -i '.image.tag = strenv(${{ env.SHORT_SHA }})' gitops-argocd/helm-charts/values.yaml
+                yq -i '.image.tag = strenv(SHORT_SHA)' gitops-argocd/helm-charts/values.yaml
 
             - name: Commit changes
               run: |
