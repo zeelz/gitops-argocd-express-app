@@ -1,20 +1,17 @@
 replicas: 2
 image:
   repository: "zeelz/express-gitlab"
-  tag: "ce2e0a28"
+  tag: ""
   pullPolicy: Always
   containerPort: 3000
-
 resources:
   cpu: "500m"
   memory: "512Mi"
-
 env:
   dbHost: "0.tcp.eu.ngrok.io"
   dbUser: "zeelz"
   dbName: "postgres"
   dbPort: "13982"
-
 service:
   type: NodePort
   port: 3000
