@@ -31,7 +31,7 @@ jobs:
               uses: docker/setup-docker-action@v4
 
             - name: docker build
-              run: docker build -t ${DOCKER_USER}"/gitlab-express":${{ env.SHORT_SHA }} express-app/
+              run: docker build -t ${DOCKER_USER}"/express-gitlab:${{ env.SHORT_SHA }}" express-app/
 
             - name: docker login
               run: |
