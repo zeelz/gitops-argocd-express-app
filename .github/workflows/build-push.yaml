@@ -6,6 +6,8 @@ on:
 
 jobs:
     build-push:
+        permissions:
+          contents: write
         if: true #you can also use this to disble job true/false
         runs-on: ubuntu-latest
         env:
