@@ -1,0 +1,31 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+
+metadata:
+  name: express-app
+  namespace: argocd
+
+spec:
+  project: default
+
+  source:
+    repoURL: https://gitlab.com/zeelz/gitops-argocd-express-app.git
+    targetRevision: main
+    path: gitops-argocd/helm-charts
+
+    helm:
+      releaseName: express-app
+      valueFiles:
+        - values.yaml
+
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: express-app
+
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+
+    syncOptions:
+      - CreateNamespace=true
