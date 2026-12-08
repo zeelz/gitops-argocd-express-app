@@ -1,7 +1,7 @@
 replicas: 2
 image:
   repository: "zeelz/express-gitlab"
-  tag: "b2f09fe"
+  tag: "4fa3e75"
   pullPolicy: Always
   containerPort: 3000
 resources:
