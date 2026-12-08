@@ -32,7 +32,7 @@ jobs:
               uses: docker/setup-docker-action@v4
 
             - name: docker build
-              run: docker build -t ${DOCKER_USER}"/gitlab-express":${{ env.SHORT_SHA }} .
+              run: docker build -t ${DOCKER_USER}"/gitlab-express":${{ env.SHORT_SHA }} express-app/
 
             - name: docker login
               run: docker login -u $DOCKER_USER -p $DOCKER_PASSWORD
