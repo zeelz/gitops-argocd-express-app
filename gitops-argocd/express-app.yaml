@@ -9,7 +9,7 @@ spec:
   project: default
 
   source:
-    repoURL: https://gitlab.com/zeelz/gitops-argocd-express-app.git
+    repoURL: https://github.com/zeelz/gitops-argocd-express-app.git
     targetRevision: main
     path: gitops-argocd/helm-charts
 

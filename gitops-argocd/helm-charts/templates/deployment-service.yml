@@ -16,8 +16,8 @@ spec:
       containers:          
       - name: express-app
         image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
-        ports:
         imagePullPolicy: {{ .Values.image.pullPolicy }}
+        ports:
         - protocol: TCP
           containerPort: {{ .Values.image.containerPort }}
         resources:
