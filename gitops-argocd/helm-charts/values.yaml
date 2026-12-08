@@ -1,7 +1,7 @@
 replicas: 2
 image:
   repository: "zeelz/express-gitlab"
-  tag: "amd"
+  tag: "ce2e0a28"
   pullPolicy: Always
   containerPort: 3000
 
